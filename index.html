@@ -15,7 +15,7 @@ nav{flex-wrap:wrap;row-gap:6px}</style>
 <script>
 document.querySelector('#open-game').onclick=function(){const frame=document.createElement('iframe');frame.src='game.html';frame.title='Rooftop Rush arcade game';frame.style='width:100%;height:min(850px,85vh);border:0;border-radius:12px;margin-top:16px';document.querySelector('#game-slot').append(frame);this.hidden=true;this.style.display='none';frame.focus()};
 const questions=[
-['A school wants more pupils to walk. Which change addresses a safety barrier?',['Print a map','Build a safer crossing','Count parked cars'],1,'A safer crossing directly reduces the danger pupils face on their route.'],
+['B school wants more pupils to walk. Which change addresses a safety barrier?',['Print a map','Build a safer crossing','Count parked cars'],1,'A safer crossing directly reduces the danger pupils face on their route.'],
 ['Which park improvement helps people with reduced mobility?',['A step-free path with seating','A longer staircase','A higher entrance gate'],0,'A step-free route and places to rest make the space easier to use.'],
 ['A village has no clinic and limited transport. Which option improves access most directly?',['A city billboard','A new clinic logo','A visiting health team'],2,'A visiting team brings services to residents who struggle to travel.']];
 let current=0,score=0,checked=false;
