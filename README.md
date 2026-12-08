@@ -1,6 +1,6 @@
 # Fieldnotes on Health
 
-An English-language COIL photo journal about SDG 3. Five photographs explore time outdoors, a hobby, school stress and everyday food choices. The site includes a three-question quiz with explanations, the food and well-being guide, an introduction video and Rooftop Rush 3D.
+An English-language COIL photo journal about SDG 3. Five photographs explore time outdoors, a hobby, school stress and everyday food choices. The site includes a six-question health and well-being quiz with explanations, the food and well-being guide, an introduction video and Rooftop Rush 3D.
 
 Open the [published gallery](https://jakacvijanovic.github.io/coil-sdg3-gallery/). The Goal 3 icon comes from the United Nations. The five gallery photographs are served from this repository. Video playback uses YouTube.
 
