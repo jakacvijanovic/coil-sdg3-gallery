@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiz & arcade · Fieldnotes on Health</title><link rel="stylesheet" href="journal.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quiz & arcade · Fieldnotes on Health</title><link rel="stylesheet" href="journal.css"><style>
+#quiz #game{min-width:0;background:#17241d;border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,3vw,2rem)}
+#quiz .quiz-stats{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--green);margin:0 0 .65rem}
+#quiz progress{display:block;width:100%;height:.65rem;accent-color:var(--green);margin-bottom:1.6rem}
+#quiz legend{margin-bottom:1rem;line-height:1.4}
+#quiz label{display:flex;align-items:flex-start;gap:.7rem;border:1px solid var(--line);border-radius:8px;padding:.85rem;margin:.5rem 0;background:#101915}
+#quiz label:has(input:checked){outline:2px solid var(--green);outline-offset:-2px}
+#quiz input{margin-top:.4em;flex:none}
+#quiz label.correct{border-color:var(--green);background:#203c2c}
+#quiz label.incorrect{border-color:#fca5a5;background:#40272b;outline:none}
+#quiz #feedback{min-height:1.6em;margin:.9rem 0 0}
+#quiz #feedback[data-state="correct"]{color:var(--green)}
+#quiz #feedback[data-state="incorrect"]{color:#fca5a5}
+#quiz #action{border-radius:8px}
+</style></head>
 <body id="top"><header><a class="brand" href="index.html">Fieldnotes on Health</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="gallery.html">Photo journal</a><a href="play.html" aria-current="page">Quiz &amp; arcade</a><a href="team.html">Team videos</a></nav></header>
-<main><section id="quiz" class="essay quiz"><div><p class="meta">SDG 3 · Six questions</p><h1>Health and well-being quiz</h1></div><form id="game"><fieldset><legend id="question"></legend><div id="choices"></div></fieldset><button id="action">Check answer</button><p id="feedback" role="status"></p></form></section><section id="arcade" class="essay"><div><p class="meta">The arcade</p><h2>Rooftop Rush 3D</h2></div><div><p>Dodge the ketchup volleys and survive seven waves to face the King Stack.</p><button id="open-game" type="button">Play here</button> <a href="./game.html">Open full-page game</a></div><div id="game-slot"></div></section></main><footer><span>Project COIL · Good Health and Well-being</span><a href="#top">Back to top</a></footer><script>document.querySelector('#open-game').onclick=function(){
+<main><section id="quiz" class="essay quiz"><div><p class="meta">SDG 3 · Ten questions</p><h1>Health and well-being quiz</h1><p class="lead">Test your knowledge of physical health, mental well-being, nutrition, sleep, road safety and healthcare. Discover how everyday choices connect to SDG 3.</p></div><form id="game"><div class="quiz-stats"><span id="quiz-step">Question 1 of 10</span><span id="quiz-score">Score: 0 / 10</span></div><progress id="quiz-progress" value="0" max="10" aria-label="Quiz progress"></progress><fieldset><legend id="question" tabindex="-1"></legend><div id="choices"></div></fieldset><button id="action" type="submit">Check answer</button><p id="feedback" role="status" aria-live="polite"></p></form></section><section id="arcade" class="essay"><div><p class="meta">The arcade</p><h2>Rooftop Rush 3D</h2></div><div><p>Dodge the ketchup volleys and survive seven waves to face the King Stack.</p><button id="open-game" type="button">Play here</button> <a href="./game.html">Open full-page game</a></div><div id="game-slot"></div></section></main><footer><span>Project COIL · Good Health and Well-being</span><a href="#top">Back to top</a></footer><script>document.querySelector('#open-game').onclick=function(){
   const slot=document.querySelector('#game-slot');
   if(slot.querySelector('iframe')) return;
   const frame=document.createElement('iframe');
@@ -16,16 +30,163 @@
   frame.focus();
 };
 const questions = [
-  ["You have spent an hour revising the same chapter and feel tense. What could help you refocus?", ["Switch between the book and your messages", "Take a short stretch break, then choose one topic to review", "Keep rereading until you finish the whole chapter"], 1, "A short break and a manageable next step can make revision feel less overwhelming."],
-  ["The gallery shows a valley surrounded by hills. Which activity there supports both physical health and well-being?", ["Take a walk at a comfortable pace and enjoy the view", "Try to beat a friend's time even when you feel exhausted", "Spend the whole visit scrolling through photos of the valley"], 0, "Walking gives your body movement, and noticing your surroundings can give your mind a break."],
-  ["What makes the nuts in the fruit-and-nut mix a nourishing snack?", ["Their small size means they contain mostly water", "They contain all the nutrients needed for a whole day", "They provide protein, fibre and unsaturated fats"], 2, "Nuts bring several nutrients to a snack and can be part of a varied diet."],
-  ["A friend says one burger-and-fries lunch has ruined their healthy eating. What would you tell them?", ["Skip the next meal to make up for lunch", "Look at the variety of foods you eat across the week", "Judge the meal only by how full you feel afterwards"], 1, "One lunch is only part of the picture. Everyday eating habits matter more than any single meal."],
-  ["In the Tomos photo, the rider has stopped to enjoy the view. How can a hobby like this support well-being?", ["It can give someone enjoyment and a break from school pressures", "It only helps if the rider wins a competition", "It works best when every outing is longer than the last"], 0, "Time spent on something you enjoy can help you unwind. The quiet stop is part of the outing too."],
-  ["Under SDG 3, which school project would make it easier for students to get support when stress builds up?", ["Give prizes to students who never mention stress", "Ask students to compare how much homework they can handle", "Offer a private way to talk to a school counsellor"], 2, "An accessible, private place to ask for help supports mental health and well-being."]
+  [
+    "You have spent an hour revising and feel tense. What could help you refocus?",
+    [
+      "Keep rereading without a break",
+      "Take a short stretch break and choose one manageable task",
+      "Switch between studying and social media"
+    ],
+    1,
+    "Short breaks and manageable goals can help reduce stress."
+  ],
+  [
+    "Which activity in the valley shown in the photo journal supports physical and mental health?",
+    [
+      "Walking at a comfortable pace and enjoying nature",
+      "Exercising through sharp pain",
+      "Spending the entire visit scrolling on your phone"
+    ],
+    0,
+    "Walking supports physical fitness and time outdoors can help you unwind."
+  ],
+  [
+    "What makes the fruit-and-nut mix a nourishing snack?",
+    [
+      "It replaces every meal",
+      "It contains no energy",
+      "It provides fibre, protein and unsaturated fats"
+    ],
+    2,
+    "Nuts provide protein and unsaturated fats, and fruit contributes fibre and other nutrients."
+  ],
+  [
+    "Which approach to food supports long-term health?",
+    [
+      "Skipping meals after eating a burger",
+      "Eating a varied, balanced diet over time",
+      "Avoiding every food that contains fat"
+    ],
+    1,
+    "Overall eating patterns matter more than any single meal."
+  ],
+  [
+    "Why is drinking enough water important?",
+    [
+      "It supports normal body functions and helps regulate temperature",
+      "It replaces the need for sleep",
+      "It prevents every illness"
+    ],
+    0,
+    "Water helps the body regulate temperature and maintain normal functions."
+  ],
+  [
+    "What is one way to improve road safety when riding a moped like the Tomos in the gallery?",
+    [
+      "Riding faster in poor visibility",
+      "Using a phone while riding",
+      "Wearing a properly fitted helmet and following traffic rules"
+    ],
+    2,
+    "Protective equipment and responsible riding reduce the risk of serious injury."
+  ],
+  [
+    "Which habit supports healthy sleep?",
+    [
+      "Keeping a regular sleep schedule",
+      "Drinking energy drinks just before bedtime",
+      "Using a bright screen throughout the night"
+    ],
+    0,
+    "A consistent sleep schedule can support rest, concentration and well-being."
+  ],
+  [
+    "A classmate has been feeling overwhelmed for several weeks. What could help?",
+    [
+      "Tell them to hide their feelings",
+      "Listen and encourage them to talk to a trusted adult or counsellor",
+      "Tell them that asking for help is a weakness"
+    ],
+    1,
+    "Supportive conversations and access to professional help can make a difference."
+  ],
+  [
+    "Why is access to healthcare important for communities?",
+    [
+      "Healthcare is only needed after an accident",
+      "Only people who play sports need check-ups",
+      "It helps prevent, diagnose and treat illnesses"
+    ],
+    2,
+    "Accessible healthcare supports prevention, treatment and better health outcomes."
+  ],
+  [
+    "What is the main aim of United Nations Sustainable Development Goal 3?",
+    [
+      "Ensure healthy lives and promote well-being for all at all ages",
+      "Increase industrial production worldwide",
+      "Provide internet access to every household"
+    ],
+    0,
+    "SDG 3 focuses on health and well-being for everyone, at every age."
+  ]
 ];
 let current=0,score=0,checked=false;
 const el=id=>document.getElementById(id);
-function render(){const [q,options]=questions[current];el('question').textContent=(current+1)+' / '+questions.length+' · '+q;el('choices').replaceChildren();options.forEach((option,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name='answer';input.value=i;input.required=true;label.append(input,' '+option);el('choices').append(label)});el('action').textContent='Check answer';checked=false}
-el('game').addEventListener('submit',event=>{event.preventDefault();if(current===questions.length){current=0;score=0;el('feedback').textContent='';render();return}if(checked){current++;el('feedback').textContent='';if(current===questions.length){el('question').textContent='Your result: '+score+' / '+questions.length;el('choices').replaceChildren();el('action').textContent='Play again'}else render();return}const answer=Number(new FormData(event.currentTarget).get('answer'));const right=answer===questions[current][2];if(right)score++;el('feedback').textContent=(right?'Correct. ':'The best choice is “'+questions[current][1][questions[current][2]]+'”. ')+questions[current][3];el('choices').querySelectorAll('input').forEach(input=>input.disabled=true);el('action').textContent=current===questions.length-1?'See result':'Next question';checked=true});render();
+function updateStats(){
+  el('quiz-step').textContent=current===questions.length?'Completed':'Question '+(current+1)+' of '+questions.length;
+  el('quiz-score').textContent='Score: '+score+' / '+questions.length;
+  el('quiz-progress').max=questions.length;
+  el('quiz-progress').value=Math.min(questions.length,current+(checked?1:0));
+}
+function render(){
+  checked=false;
+  el('feedback').textContent='';
+  delete el('feedback').dataset.state;
+  const [q,options]=questions[current];
+  el('question').textContent=q;
+  el('choices').replaceChildren();
+  options.forEach((option,i)=>{
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    const span=document.createElement('span');
+    input.type='radio';input.name='answer';input.value=i;input.required=true;
+    span.textContent=option;label.append(input,span);el('choices').append(label);
+  });
+  el('action').textContent='Check answer';
+  updateStats();
+}
+el('game').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(current===questions.length){
+    current=0;score=0;render();el('question').focus();return;
+  }
+  if(checked){
+    current++;checked=false;
+    if(current===questions.length){
+      el('question').textContent='Your result: '+score+' / '+questions.length;
+      el('choices').replaceChildren();
+      el('action').textContent='Play again';
+      delete el('feedback').dataset.state;
+      el('feedback').textContent=score>=8?'Excellent work! You know a lot about health and well-being.':score>=5?'Good effort! Keep exploring healthy habits.':'Keep learning! Try again to improve your score.';
+      updateStats();
+    }else render();
+    el('question').focus();return;
+  }
+  const selected=new FormData(event.currentTarget).get('answer');
+  if(selected===null)return;
+  const answer=Number(selected),correct=questions[current][2],right=answer===correct;
+  if(right)score++;
+  el('feedback').dataset.state=right?'correct':'incorrect';
+  el('feedback').textContent=(right?'Correct! ':'Not quite. Correct answer: '+questions[current][1][correct]+'. ')+questions[current][3];
+  el('choices').querySelectorAll('input').forEach((input,i)=>{
+    input.disabled=true;
+    if(i===correct)input.closest('label').classList.add('correct');
+    else if(i===answer)input.closest('label').classList.add('incorrect');
+  });
+  el('action').textContent=current===questions.length-1?'See results':'Next question';
+  checked=true;updateStats();
+});
+render();
 
 </script></body></html>
